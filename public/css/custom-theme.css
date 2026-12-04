@@ -230,6 +230,59 @@ section#contact .invalid-feedback {
   object-fit: cover;
 }
 
+/* Eyebrows editoriales (inspirados en Taula Blava) */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16rem;
+  text-transform: uppercase;
+  color: #63991e;
+  margin-bottom: 0.85rem;
+}
+
+.eyebrow span {
+  color: #19321c;
+  padding-right: 0.65rem;
+  border-right: 1px solid #c9c3aa;
+  letter-spacing: 0.12rem;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  content: "";
+  width: 1.5rem;
+  height: 1px;
+  background-color: #79b729;
+  opacity: 0.75;
+}
+
+.eyebrow.eyebrow--left {
+  justify-content: flex-start;
+}
+
+.eyebrow.eyebrow--left::before {
+  display: none;
+}
+
+.eyebrow.eyebrow--light {
+  color: #8fd136;
+}
+
+.eyebrow.eyebrow--light span {
+  color: #faf8ee;
+  border-right-color: rgba(250, 248, 238, 0.35);
+}
+
+.eyebrow.eyebrow--light::before,
+.eyebrow.eyebrow--light::after {
+  background-color: #8fd136;
+}
+
 /* Hero enhancements */
 header.masthead .hero-lead {
   max-width: 44rem;
