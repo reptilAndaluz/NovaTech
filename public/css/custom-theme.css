@@ -138,6 +138,20 @@ header.masthead {
 /* Contact */
 section#contact {
   background-color: #19321c;
+  background-image: linear-gradient(rgba(25, 50, 28, 0.78), rgba(25, 50, 28, 0.85)), url("../assets/img/map-image.png");
+}
+
+section#contact .section-subheading.text-muted {
+  color: rgba(250, 248, 238, 0.92) !important;
+}
+
+section#contact .text-white-50 {
+  color: rgba(250, 248, 238, 0.85) !important;
+}
+
+section#contact #submitErrorText {
+  color: #ffb4a8 !important;
+  font-weight: 600;
 }
 
 section#contact form#contactForm .form-control:focus {
