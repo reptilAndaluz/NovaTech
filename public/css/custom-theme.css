@@ -329,12 +329,207 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
+/* ==========================================================================
+   Transiciones inspiradas en Visual Poetry y Taula Blava
+   ========================================================================== */
+
+/* 1. Botones con cortina ascendente (Visual Poetry / Taula Blava .btn--gold) */
+.btn-primary,
+.btn-outline-dark,
+header.masthead .hero-btn-secondary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.btn-primary::before,
+.btn-outline-dark::before,
+header.masthead .hero-btn-secondary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(101%);
+  transition: transform 0.3s ease-in-out;
+}
+
+.btn-primary::before {
+  background-color: #19321c;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: #79b729;
+  border-color: #19321c;
+  color: #faf8ee;
+}
+
+.btn-primary:hover::before,
+.btn-primary:focus-visible::before {
+  transform: translateY(0);
+}
+
+header.masthead .hero-btn-secondary::before {
+  background-color: #faf8ee;
+}
+
+header.masthead .hero-btn-secondary:hover,
+header.masthead .hero-btn-secondary:focus-visible {
+  background-color: transparent;
+  border-color: #faf8ee;
+  color: #19321c;
+}
+
+header.masthead .hero-btn-secondary:hover::before,
+header.masthead .hero-btn-secondary:focus-visible::before {
+  transform: translateY(0);
+}
+
+.btn-outline-dark {
+  color: #19321c;
+  border-color: #19321c;
+}
+
+.btn-outline-dark::before {
+  background-color: #19321c;
+}
+
+.btn-outline-dark:hover,
+.btn-outline-dark:focus-visible {
+  background-color: transparent;
+  border-color: #19321c;
+  color: #faf8ee;
+}
+
+.btn-outline-dark:hover::before,
+.btn-outline-dark:focus-visible::before {
+  transform: translateY(0);
+}
+
+/* 2. Enlaces del navbar con texto deslizante data-replace + subrayado scaleX */
+@media (min-width: 992px) {
+  #mainNav .navbar-nav .nav-item .nav-link[data-replace] {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+  }
+
+  #mainNav .navbar-nav .nav-item .nav-link[data-replace] span {
+    display: inline-block;
+    transition: transform 0.4s ease-in-out;
+  }
+
+  #mainNav .navbar-nav .nav-item .nav-link[data-replace]::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1.5px;
+    background-color: #8fd136;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.3s ease-in-out;
+  }
+
+  #mainNav .navbar-nav .nav-item .nav-link[data-replace]::after {
+    content: attr(data-replace);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8fd136;
+    transform: translateX(200%);
+    transition: transform 0.4s ease-in-out;
+  }
+
+  #mainNav .navbar-nav .nav-item .nav-link[data-replace]:hover::before,
+  #mainNav .navbar-nav .nav-item .nav-link[data-replace]:focus-visible::before,
+  #mainNav .navbar-nav .nav-item .nav-link[data-replace].active::before {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  #mainNav .navbar-nav .nav-item .nav-link[data-replace]:hover::after,
+  #mainNav .navbar-nav .nav-item .nav-link[data-replace]:focus-visible::after {
+    transform: translateX(0);
+  }
+
+  #mainNav .navbar-nav .nav-item .nav-link[data-replace]:hover span,
+  #mainNav .navbar-nav .nav-item .nav-link[data-replace]:focus-visible span {
+    transform: translateX(-200%);
+  }
+}
+
+/* 3. Zoom editorial suave en imágenes (Taula Blava .5s ease) */
+.project-media-frame,
+#portfolio .portfolio-item .portfolio-link {
+  overflow: hidden;
+}
+
+.project-featured-img,
+#portfolio .portfolio-item .portfolio-link img,
+.team-member img {
+  transform: scale(1);
+  transition: transform 0.5s ease;
+}
+
+.nt-card:hover .project-featured-img,
+#portfolio .portfolio-item:hover .portfolio-link img,
+.team-member:hover img {
+  transform: scale(1.04);
+}
+
+/* 4. Botones sociales y enlaces del footer (desplazamiento sutil) */
+.btn-social {
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.25s ease;
+}
+
+.btn-social:hover,
+.btn-social:focus-visible {
+  transform: translateY(-2px);
+}
+
+.footer .footer-links a {
+  display: inline-block;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.footer .footer-links a:hover,
+.footer .footer-links a:focus-visible {
+  transform: translateX(4px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .nt-card,
-  .footer .link-dark {
-    transition: none;
+  .footer .link-dark,
+  .footer .footer-links a,
+  .btn-primary,
+  .btn-primary::before,
+  .btn-outline-dark,
+  .btn-outline-dark::before,
+  header.masthead .hero-btn-secondary,
+  header.masthead .hero-btn-secondary::before,
+  #mainNav .navbar-nav .nav-item .nav-link[data-replace] span,
+  #mainNav .navbar-nav .nav-item .nav-link[data-replace]::before,
+  #mainNav .navbar-nav .nav-item .nav-link[data-replace]::after,
+  .project-featured-img,
+  #portfolio .portfolio-item .portfolio-link img,
+  .team-member img,
+  .btn-social {
+    transition: none !important;
   }
-  .nt-card:hover {
-    transform: none;
+
+  .nt-card:hover,
+  .nt-card:hover .project-featured-img,
+  #portfolio .portfolio-item:hover .portfolio-link img,
+  .team-member:hover img,
+  .btn-social:hover,
+  .footer .footer-links a:hover {
+    transform: none !important;
   }
 }
