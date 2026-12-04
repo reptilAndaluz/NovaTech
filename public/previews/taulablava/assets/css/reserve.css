@@ -1,0 +1,283 @@
+/* ---------------------------------- RESERVE LAYOUT ------------------------ */
+
+/* Asymmetric split: main reservation form on the left, arrival & status sidebar on the right */
+.reserve {
+    padding-bottom: clamp(4rem, 6.5vw, 5.5rem);
+
+    .reserve__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+        grid-template-areas: "form info";
+        gap: clamp(2.5rem, 5vw, 4.5rem);
+        align-items: start;
+
+        @media (max-width: 860px) {
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-areas:
+                "form"
+                "info";
+        }
+    }
+
+    .reserve__form-panel {
+        grid-area: form;
+    }
+
+    .reserve__info {
+        grid-area: info;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .reserve__heading {
+        font-family: var(--font-serif);
+        font-weight: 400;
+        font-size: clamp(1.8rem, 2.8vw, 2.25rem);
+        line-height: 1.15;
+        color: var(--principal-section);
+        margin-bottom: .75rem;
+    }
+
+    .reserve__note {
+        font-size: .85rem;
+        color: var(--green-grey);
+        margin-bottom: 1.75rem;
+    }
+}
+
+/* ---------------------------------- RESERVE FORM -------------------------- */
+
+/* Base input/label/textarea styles (including textarea resize: none) live in main.css */
+.reserve-form {
+    .form-field {
+        &.form-field--date {
+            grid-area: date;
+        }
+
+        &.form-field--time {
+            grid-area: time;
+        }
+
+        &.form-field--guests {
+            grid-area: guests;
+        }
+
+        textarea {
+            min-height: 6.25rem;
+        }
+    }
+
+    /* Align multi-field rows along the bottom edge so wrapped labels stay even */
+    .form-row-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: end;
+        gap: .85rem;
+
+        @media (max-width: 560px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    .form-row-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-areas: "date time guests";
+        align-items: end;
+        gap: .85rem;
+
+        @media (max-width: 640px) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-areas:
+                "date date"
+                "time guests";
+        }
+
+        @media (max-width: 400px) {
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-areas:
+                "date"
+                "time"
+                "guests";
+        }
+    }
+
+    .reserve-form__submit {
+        align-self: flex-start;
+        margin-top: .25rem;
+
+        @media (max-width: 640px) {
+            width: 100%;
+        }
+    }
+}
+
+/* ---------------------------------- INFO CARD ----------------------------- */
+
+/* Flat architectural sidebar summarizing opening hours, tasting menus, and direct contacts */
+.info-card {
+    background: var(--dark-cream);
+    border-top: 2px solid var(--principal-section);
+    padding: clamp(1.75rem, 3.5vw, 2.25rem);
+
+    .info-card__title {
+        font-family: var(--font-serif);
+        font-weight: 400;
+        font-size: 1.65rem;
+        line-height: 1.2;
+        color: var(--principal-section);
+        margin-bottom: 1.5rem;
+    }
+
+    .info-card__block + .info-card__block {
+        margin-top: 1.1rem;
+    }
+
+    .info-card__block {
+        background: transparent;
+        border-top: 1px solid var(--line);
+        padding: 1.1rem 0 0;
+
+        h3 {
+            font-family: var(--font-serif);
+            font-weight: 500;
+            font-size: 1.15rem;
+            color: var(--principal-section);
+            margin-bottom: .4rem;
+        }
+
+        p {
+            font-size: .88rem;
+            line-height: 1.65;
+            color: var(--green-grey);
+        }
+    }
+
+    .info-card__address {
+        font-style: normal;
+    }
+
+    .info-card__link {
+        color: var(--green-grey);
+        text-decoration: none;
+        transition: color .3s ease;
+
+        &:hover,
+        &:focus-visible {
+            color: var(--terracotta);
+        }
+    }
+}
+
+/* ---------------------------------- CONFIRMATION STATE -------------------- */
+
+/* Deep-green status panel outlining post-submission confirmation flow */
+.confirmation-card {
+    background: var(--principal-section);
+    color: var(--cream);
+    padding: clamp(1.75rem, 3.5vw, 2.25rem);
+
+    .eyebrow--light {
+        color: var(--soft-golden);
+
+        span {
+            color: var(--soft-golden);
+            background: transparent;
+            border-color: var(--line-light);
+        }
+    }
+
+    .availability {
+        display: inline-flex;
+        align-items: center;
+        gap: .55rem;
+        font-size: .68rem;
+        font-weight: 600;
+        letter-spacing: .12rem;
+        text-transform: uppercase;
+        color: var(--soft-golden);
+        margin-bottom: 1rem;
+
+        .availability__dot {
+            display: inline-block;
+            width: .5rem;
+            height: .5rem;
+            border-radius: 50%;
+            background: var(--soft-golden);
+        }
+    }
+
+    .confirmation-card__title {
+        font-family: var(--font-serif);
+        font-weight: 400;
+        font-size: 1.55rem;
+        line-height: 1.2;
+        color: var(--cream);
+        margin-bottom: .65rem;
+    }
+
+    .confirmation-card__copy {
+        font-size: .86rem;
+        line-height: 1.65;
+        color: rgba(244, 239, 230, .82);
+
+        & + .confirmation-card__copy {
+            margin-top: .5rem;
+        }
+    }
+}
+
+/* ---------------------------------- RESERVATION POLICY -------------------- */
+
+/* Three-column booking policy summary separated by clean 1px top borders */
+.policy {
+    background: var(--dark-cream);
+    padding-block: clamp(3.75rem, 6vw, 5.25rem);
+
+    .policy__grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+
+        @media (max-width: 900px) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        @media (max-width: 560px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    .policy-item {
+        background: transparent;
+        padding: 1.25rem 0 0;
+        border-top: 1px solid var(--line);
+
+        h3 {
+            font-family: var(--font-serif);
+            font-weight: 400;
+            font-size: 1.25rem;
+            color: var(--principal-section);
+            margin-bottom: .45rem;
+        }
+
+        p {
+            font-size: .85rem;
+            line-height: 1.65;
+            color: var(--green-grey);
+        }
+
+        .inline-link {
+            color: var(--terracotta);
+            text-decoration: none;
+            border-bottom: 1px solid var(--terracotta);
+
+            &:hover,
+            &:focus-visible {
+                color: var(--principal-section);
+                border-color: var(--principal-section);
+            }
+        }
+    }
+}

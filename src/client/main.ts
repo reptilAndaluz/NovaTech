@@ -44,6 +44,26 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Tabs de vista previa interactiva para cada proyecto
+  const previewTabs = document.querySelectorAll<HTMLButtonElement>('[data-preview-target][data-preview-src]');
+  previewTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const targetId = tab.dataset.previewTarget;
+      const src = tab.dataset.previewSrc;
+      if (!targetId || !src) return;
+
+      const iframe = document.getElementById(targetId) as HTMLIFrameElement | null;
+      if (iframe && iframe.getAttribute('src') !== src) {
+        iframe.src = src;
+      }
+
+      document
+        .querySelectorAll<HTMLButtonElement>(`[data-preview-target="${targetId}"]`)
+        .forEach((btn) => btn.classList.remove('is-active'));
+      tab.classList.add('is-active');
+    });
+  });
+
   // Envío asíncrono y validación del formulario de contacto
   const contactForm = document.getElementById('contactForm') as HTMLFormElement | null;
   const submitButton = document.getElementById('submitButton') as HTMLButtonElement | null;

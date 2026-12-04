@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit: cover">
+    <meta name="description" content="Taula Blava - Reserve a table in Palma, Mallorca">
+    <title>Book a Table · Taula Blava</title>
+    <link rel="stylesheet" href="assets/css/main/main.css">
+    <link rel="stylesheet" href="assets/css/reserve.css">
+    <script src="assets/js/burguer.js" defer></script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header__inner">
+            <a href="index.html" class="brand" aria-label="Taula Blava - Home">Taula Blava</a>
+
+            <button class="menu-toggle" id="nav-icon" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="primary-nav" id="primary-navigation" aria-label="Primary">
+                <ul class="primary-nav__list">
+                    <li><a href="index.html" class="nav-link" data-replace="HOME"><span>HOME</span></a></li>
+                    <li><a href="team.html" class="nav-link" data-replace="TEAM"><span>TEAM</span></a></li>
+                    <li><a href="menu.html" class="nav-link" data-replace="MENU"><span>MENU</span></a></li>
+                    <li><a href="contact.html" class="nav-link" data-replace="CONTACT"><span>CONTACT</span></a></li>
+                </ul>
+                <a href="reserve.html" class="btn btn--gold primary-nav__cta">Book a table</a>
+                <p class="primary-nav__meta">Mediterranean Fine Dining . Mallorca</p>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="page-intro">
+            <div class="container">
+                <p class="eyebrow"><span>01</span> Reservations</p>
+                <h1 class="page-intro__title">An evening worth remembering</h1>
+                <p class="page-intro__subtitle">Every visit to Taula Blava is an invitation to discover Mallorca through its flavours, traditions and seasonal ingredients. Reserve your table and let our team take care of the details.</p>
+            </div>
+        </section>
+
+        <section class="reserve" aria-labelledby="reserve-form-title">
+            <div class="container">
+                <div class="reserve__grid">
+                    <div class="reserve__form-panel">
+                        <h2 class="reserve__heading" id="reserve-form-title">Table reservation</h2>
+                        <p class="reserve__note">All fields are required unless marked optional.</p>
+
+                        <form class="reserve-form" action="mailto:inforestaurant@taulablava.org?subject=Table%20reservation" method="post" enctype="text/plain">
+                            <div class="form-group-section">
+                                <p class="eyebrow form-legend">Your details</p>
+
+                                <div class="form-field">
+                                    <label for="reserve-full-name">Full name</label>
+                                    <input type="text" id="reserve-full-name" name="full_name" autocomplete="name" required>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="reserve-email">Email</label>
+                                    <input type="email" id="reserve-email" name="email" autocomplete="email" required>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="reserve-phone">Phone</label>
+                                    <input type="text" id="reserve-phone" name="phone" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group-section">
+                                <p class="eyebrow form-legend">Your reservation</p>
+
+                                <div class="form-row-3">
+                                    <div class="form-field form-field--date">
+                                        <label for="reserve-date">Date</label>
+                                        <input type="text" id="reserve-date" name="date" required>
+                                    </div>
+
+                                    <div class="form-field form-field--time">
+                                        <label for="reserve-time">Time</label>
+                                        <input type="text" id="reserve-time" name="time" required>
+                                    </div>
+
+                                    <div class="form-field form-field--guests">
+                                        <label for="reserve-guests">Guests</label>
+                                        <input type="text" id="reserve-guests" name="guests" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row-2">
+                                    <div class="form-field">
+                                        <label for="reserve-occasion">Occasion (optional — Birthday, Anniversary, Business dinner, Other)</label>
+                                        <input type="text" id="reserve-occasion" name="occasion">
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="reserve-seating">Seating preferences (optional)</label>
+                                        <input type="text" id="reserve-seating" name="seating_preferences">
+                                    </div>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="reserve-notes">Allergies or dietary needs (optional)</label>
+                                    <textarea id="reserve-notes" name="dietary_needs" rows="3"></textarea>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="reserve-requests">Special requests (optional)</label>
+                                    <textarea id="reserve-requests" name="special_requests" rows="3"></textarea>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn--gold reserve-form__submit">Request reservation</button>
+                        </form>
+                    </div>
+
+                    <div class="reserve__info">
+                        <div class="info-card">
+                            <p class="eyebrow">Dining information</p>
+                            <h2 class="info-card__title">Before your arrival</h2>
+
+                            <div class="info-card__block">
+                                <h3>Opening hours</h3>
+                                <p>Tuesday to Saturday</p>
+                                <p>Lunch 13:00–15:30 · Dinner 19:30–23:00</p>
+                                <p>Closed Sunday and Monday</p>
+                            </div>
+
+                            <div class="info-card__block">
+                                <h3>Tasting menus &amp; dietary needs</h3>
+                                <p>We serve two seasonal tasting menus — The Sea and The Island — alongside nine seasonal dishes. Vegetarian tasting versions available on request.</p>
+                            </div>
+
+                            <address class="info-card__block info-card__address">
+                                <h3>Location &amp; direct enquiries</h3>
+                                <p>Torrente street 1, Palma, Mallorca</p>
+                                <p><a class="info-card__link" href="tel:+34658540579">+34 658 54 05 79</a></p>
+                                <p><a class="info-card__link" href="mailto:inforestaurant@taulablava.org">inforestaurant@taulablava.org</a></p>
+                            </address>
+                        </div>
+
+                        <div class="confirmation-card" aria-labelledby="confirmation-title">
+                            <p class="eyebrow eyebrow--light"><span>03</span> After booking</p>
+                            <p class="availability"><span class="availability__dot" aria-hidden="true"></span>Status · Pending confirmation</p>
+                            <h3 class="confirmation-card__title" id="confirmation-title">Reservation request received</h3>
+                            <p class="confirmation-card__copy">Thank you for choosing Taula Blava.</p>
+                            <p class="confirmation-card__copy">Your reservation request has been received. Our team will contact you shortly to confirm your table.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="policy" aria-labelledby="policy-title">
+            <div class="container">
+                <header class="section-heading">
+                    <div class="section-heading__copy">
+                        <p class="eyebrow"><span>02</span> Reservation policy</p>
+                        <h2 class="section-title" id="policy-title">Booking conditions</h2>
+                    </div>
+                    <p class="section-note">Final confirmation and specific service details are shared directly by our dining room team.</p>
+                </header>
+
+                <ul class="policy__grid">
+                    <li class="policy-item">
+                        <h3>Confirmation process</h3>
+                        <p>Submitting this form sends a table request; your booking is confirmed once our team replies directly.</p>
+                    </li>
+                    <li class="policy-item">
+                        <h3>Cancellation policy</h3>
+                        <p>If your plans change, please let us know by phone or email as early as possible so we can release the table.</p>
+                    </li>
+                    <li class="policy-item">
+                        <h3>Late arrival policy</h3>
+                        <p>Please contact the dining room if you expect any delay so we can hold your table accordingly.</p>
+                    </li>
+                    <li class="policy-item">
+                        <h3>Dietary requirements</h3>
+                        <p>Vegetarian tasting versions available on request. Please note allergies and intolerances in advance.</p>
+                    </li>
+                    <li class="policy-item">
+                        <h3>Group reservations</h3>
+                        <p>For larger gatherings or private dining up to 16 guests, please reach out via our <a class="inline-link" href="contact.html">contact page</a>.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <section class="site-footer" aria-label="Site footer">
+        <div class="site-footer__main">
+            <div class="container site-footer__grid">
+                <div class="site-footer__brand">
+                    <a href="index.html" class="site-footer__logo">Taula Blava</a>
+                    <p class="site-footer__tagline">A taste of Mallorca. A story told through every dish.</p>
+                    <p class="site-footer__desc">The island's sea, orchards and mountains, served at one table. Seasonal cooking rooted in the Mediterranean diet.</p>
+                    <ul class="social-list site-footer__social" aria-label="Taula Blava social media">
+                        <li>
+                            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Taula Blava on Instagram">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r=".75" fill="currentColor"/></svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="Taula Blava on X">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Taula Blava on Facebook">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v5h4v-5h3l1-4h-4V8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="site-footer__col site-footer__col--visit">
+                    <h3 class="site-footer__heading">Visit us</h3>
+                    <address class="site-footer__address">
+                        <span>Torrente street 1</span>
+                        <span>07014 Palma, Mallorca</span>
+                        <a href="tel:+34658540579">+34 658 54 05 79</a>
+                        <a href="mailto:inforestaurant@taulablava.org">inforestaurant@taulablava.org</a>
+                    </address>
+                </div>
+
+                <div class="site-footer__col site-footer__col--hours">
+                    <h3 class="site-footer__heading">Opening hours</h3>
+                    <ul class="site-footer__list">
+                        <li>Tuesday to Saturday</li>
+                        <li>Lunch 13:00–15:30</li>
+                        <li>Dinner 19:30–23:00</li>
+                        <li>Closed Sunday &amp; Monday</li>
+                    </ul>
+                </div>
+
+                <div class="site-footer__col site-footer__col--links">
+                    <h3 class="site-footer__heading">Explore</h3>
+                    <ul class="site-footer__list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="reserve.html">Book a table</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

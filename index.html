@@ -256,9 +256,43 @@
                                 <span class="nt-badge">Responsive</span>
                             </div>
                             <div class="d-flex flex-wrap gap-2">
-                                <a class="btn btn-primary text-uppercase px-4" data-bs-toggle="modal" href="#projectTaulaBlavaModal">Ver caso completo</a>
-                                <a class="btn btn-outline-dark text-uppercase px-4" href="#contact">Quiero una web así</a>
+                                <a class="btn btn-primary text-uppercase px-4" href="/previews/taulablava/index.html" target="_blank" rel="noopener noreferrer">
+                                    <i class="fas fa-arrow-up-right-from-square me-1" aria-hidden="true"></i>
+                                    Abrir vista previa
+                                </a>
+                                <a class="btn btn-outline-dark text-uppercase px-4" data-bs-toggle="modal" href="#projectTaulaBlavaModal">Ver caso completo</a>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- Vista previa interactiva embebida -->
+                    <div class="project-preview border-top">
+                        <div class="project-browser__bar">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="project-browser__dots" aria-hidden="true">
+                                    <span></span><span></span><span></span>
+                                </span>
+                                <span class="project-browser__url">taulablava · Vista previa interactiva</span>
+                            </div>
+                            <div class="project-preview__tabs" role="tablist" aria-label="Páginas de Taula Blava">
+                                <button type="button" class="project-preview__tab is-active" data-preview-target="preview-taulablava" data-preview-src="/previews/taulablava/index.html">Inicio</button>
+                                <button type="button" class="project-preview__tab" data-preview-target="preview-taulablava" data-preview-src="/previews/taulablava/menu.html">Carta</button>
+                                <button type="button" class="project-preview__tab" data-preview-target="preview-taulablava" data-preview-src="/previews/taulablava/team.html">Equipo</button>
+                                <button type="button" class="project-preview__tab" data-preview-target="preview-taulablava" data-preview-src="/previews/taulablava/reserve.html">Reservas</button>
+                                <button type="button" class="project-preview__tab" data-preview-target="preview-taulablava" data-preview-src="/previews/taulablava/contact.html">Contacto</button>
+                            </div>
+                            <a class="project-browser__open" href="/previews/taulablava/index.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir vista previa de Taula Blava en una pestaña nueva">
+                                Pantalla completa <i class="fas fa-up-right-from-square ms-1" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                        <div class="project-browser__viewport">
+                            <iframe
+                                id="preview-taulablava"
+                                class="project-browser__frame"
+                                src="/previews/taulablava/index.html"
+                                title="Vista previa interactiva de Taula Blava"
+                                loading="lazy"
+                            ></iframe>
                         </div>
                     </div>
                 </article>
@@ -846,7 +880,11 @@
                                         <li><strong>Tecnologías:</strong> HTML5, CSS3 (Grid, Flexbox, Masonry, Bento), JavaScript, WebP</li>
                                     </ul>
                                     <div class="d-flex flex-wrap justify-content-center gap-2">
-                                        <a class="btn btn-primary btn-xl text-uppercase" href="#contact" data-bs-dismiss="modal">Solicitar un proyecto similar</a>
+                                        <a class="btn btn-primary btn-xl text-uppercase" href="/previews/taulablava/index.html" target="_blank" rel="noopener noreferrer">
+                                            <i class="fas fa-arrow-up-right-from-square me-1" aria-hidden="true"></i>
+                                            Abrir vista previa
+                                        </a>
+                                        <a class="btn btn-outline-dark btn-xl text-uppercase" href="#contact" data-bs-dismiss="modal">Solicitar un proyecto similar</a>
                                         <button class="btn btn-dark btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
                                             <i class="fas fa-xmark me-1" aria-hidden="true"></i>
                                             Cerrar
