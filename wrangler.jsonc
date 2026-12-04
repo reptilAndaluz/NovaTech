@@ -14,7 +14,8 @@
   ],
   "send_email": [
     {
-      "name": "EMAIL"
+      "name": "EMAIL",
+      "destination_address": "adrianburgostome762@gmail.com"
     }
   ],
   "vars": {
