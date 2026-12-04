@@ -107,6 +107,7 @@ body {
 /* Hero / Masthead */
 header.masthead {
   background-image: linear-gradient(rgba(20, 38, 23, 0.62), rgba(20, 38, 23, 0.72)), url("../assets/img/Section-home.jpg");
+  text-align: left;
 }
 
 /* Portfolio */
@@ -117,6 +118,7 @@ header.masthead {
 #portfolio .portfolio-item .portfolio-caption {
   background-color: #fcfbf5;
   border-top: 1px solid #e6e2cd;
+  text-align: left;
 }
 
 /* Timeline (About) */
@@ -163,6 +165,7 @@ section#contact form#contactForm .form-control:focus {
 .portfolio-modal .modal-content {
   background-color: #faf8ee;
   color: #1c261d;
+  text-align: left;
 }
 
 .footer {
@@ -234,7 +237,7 @@ section#contact .invalid-feedback {
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.65rem;
   font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 0.72rem;
@@ -252,10 +255,9 @@ section#contact .invalid-feedback {
   letter-spacing: 0.12rem;
 }
 
-.eyebrow::before,
 .eyebrow::after {
   content: "";
-  width: 1.5rem;
+  width: 1.75rem;
   height: 1px;
   background-color: #79b729;
   opacity: 0.75;
@@ -263,10 +265,6 @@ section#contact .invalid-feedback {
 
 .eyebrow.eyebrow--left {
   justify-content: flex-start;
-}
-
-.eyebrow.eyebrow--left::before {
-  display: none;
 }
 
 .eyebrow.eyebrow--light {
@@ -278,7 +276,6 @@ section#contact .invalid-feedback {
   border-right-color: rgba(250, 248, 238, 0.35);
 }
 
-.eyebrow.eyebrow--light::before,
 .eyebrow.eyebrow--light::after {
   background-color: #8fd136;
 }
