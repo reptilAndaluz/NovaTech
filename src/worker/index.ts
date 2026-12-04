@@ -9,6 +9,15 @@ interface ContactPayload {
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
 const app = new Hono<{ Bindings: Env }>();
 
 app.get('/api/health', (c) => {
@@ -19,7 +28,7 @@ app.get('/api/health', (c) => {
   });
 });
 
-async function parseContactPayload(c: Context): Promise<ContactPayload | null> {
+async function parseContactPayload(c: Context<{ Bindings: Env }>): Promise<ContactPayload | null> {
   const contentType = c.req.header('content-type') ?? '';
 
   if (contentType.includes('application/json')) {
@@ -43,7 +52,7 @@ async function parseContactPayload(c: Context): Promise<ContactPayload | null> {
   };
 }
 
-async function handleContact(c: Context) {
+async function handleContact(c: Context<{ Bindings: Env }>) {
   const payload = await parseContactPayload(c);
   if (!payload) {
     return c.json({ message: 'Cuerpo de la solicitud inválido.' }, 400);
@@ -81,17 +90,66 @@ async function handleContact(c: Context) {
     return c.json({ message: 'Revisa los campos del formulario.', errors }, 422);
   }
 
-  const id = crypto.randomUUID();
-  console.info('Nueva solicitud de contacto recibida', { id, email: payload.email });
+  const safeName = escapeHtml(payload.name);
+  const safeEmail = escapeHtml(payload.email);
+  const safePhone = escapeHtml(payload.phone);
+  const safeMessage = escapeHtml(payload.message).replaceAll('\n', '<br />');
 
-  return c.json(
-    {
-      id,
-      message:
-        '¡Solicitud registrada! Un asistente de NovaTech se pondrá en contacto contigo para concertar la visita presencial.',
-    },
-    201,
-  );
+  try {
+    const result = await c.env.EMAIL.send({
+      from: { email: c.env.EMAIL_FROM, name: 'NovaTech Web' },
+      to: c.env.CONTACT_EMAIL,
+      replyTo: { email: payload.email, name: payload.name },
+      subject: `Nueva solicitud de visita de ${payload.name}`,
+      text: [
+        'Nueva solicitud de contacto desde novatech.burgoslabs.es',
+        '',
+        `Nombre: ${payload.name}`,
+        `Correo: ${payload.email}`,
+        `Teléfono: ${payload.phone}`,
+        '',
+        'Mensaje:',
+        payload.message,
+      ].join('\n'),
+      html: `
+        <div style="font-family: Arial, sans-serif; color: #1c261d; max-width: 600px;">
+          <h2 style="color: #19321c; border-bottom: 2px solid #79b729; padding-bottom: 8px;">
+            Nueva solicitud de visita · NovaTech
+          </h2>
+          <p><strong>Nombre:</strong> ${safeName}</p>
+          <p><strong>Correo:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p>
+          <p><strong>Teléfono:</strong> ${safePhone}</p>
+          <p><strong>Mensaje:</strong></p>
+          <div style="background: #f3eedb; padding: 12px 16px; border-radius: 6px; border-left: 4px solid #79b729;">
+            ${safeMessage}
+          </div>
+        </div>
+      `,
+    });
+
+    console.info('Correo de contacto enviado', {
+      messageId: result.messageId,
+      to: c.env.CONTACT_EMAIL,
+      fromVisitor: payload.email,
+    });
+
+    return c.json(
+      {
+        id: result.messageId,
+        message:
+          '¡Solicitud registrada! Un asistente de NovaTech se pondrá en contacto contigo para concertar la visita presencial.',
+      },
+      201,
+    );
+  } catch (error) {
+    console.error('Error enviando correo de contacto', error);
+    return c.json(
+      {
+        message: 'No se pudo enviar la solicitud en este momento. Inténtalo de nuevo más tarde.',
+      },
+      502,
+    );
+  }
 }
 
 app.post('/api/contact', handleContact);
