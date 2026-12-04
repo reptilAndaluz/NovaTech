@@ -152,12 +152,54 @@ section#contact form#contactForm .form-control:focus {
 }
 
 .footer {
-  background-color: #faf8ee;
-  border-top: 1px solid #e6e2cd;
+  background-color: #f3eedb;
+  border-top: 3px solid #79b729;
+  padding-top: 4.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.footer .footer-brand {
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #19321c;
+}
+
+.footer .footer-brand:hover {
+  color: #63991e;
+}
+
+.footer .footer-heading {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #19321c;
+}
+
+.footer .footer-links li,
+.footer .footer-contact li {
+  margin-bottom: 0.6rem;
+  font-size: 0.92rem;
+}
+
+.footer .footer-contact li {
+  display: flex;
+  align-items: flex-start;
+}
+
+.footer .footer-contact li i {
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+}
+
+.footer .footer-bottom {
+  border-top: 1px solid #dcd6be;
 }
 
 .footer .link-dark {
   color: #19321c !important;
+  transition: color 0.15s ease-in-out;
 }
 
 .footer .link-dark:hover {
