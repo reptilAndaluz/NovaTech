@@ -24,6 +24,12 @@
   --bs-highlight-bg: #e8f0be;
 }
 
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 body {
   background-color: #faf8ee;
   color: #1c261d;
@@ -670,6 +676,181 @@ header.masthead .hero-btn-secondary:focus-visible::before {
 .footer .footer-links a:hover,
 .footer .footer-links a:focus-visible {
   transform: translateX(4px);
+}
+
+/* ==========================================================================
+   Ajustes de resolución y diseño responsive en móviles (< 992px / < 768px / < 576px)
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  #mainNav {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  #mainNav .navbar-collapse {
+    padding-top: 0.75rem;
+    padding-bottom: 0.5rem;
+  }
+
+  #mainNav .navbar-nav .nav-item .nav-link {
+    padding: 0.55rem 0;
+  }
+
+  .project-featured-img {
+    min-height: 240px;
+    max-height: 320px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .page-section {
+    padding: 3.75rem 0;
+  }
+
+  .page-section h2.section-heading,
+  .page-section .section-heading.h2 {
+    font-size: clamp(1.65rem, 6vw, 2.15rem);
+    line-height: 1.2;
+    word-break: break-word;
+  }
+
+  .page-section h3.section-subheading,
+  .page-section .section-subheading.h3 {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 2.25rem;
+  }
+
+  header.masthead {
+    padding-top: 7.25rem;
+    padding-bottom: 4.25rem;
+  }
+
+  header.masthead .masthead-subheading {
+    font-size: 1.1rem;
+    line-height: 1.4;
+    margin-bottom: 0.75rem;
+  }
+
+  header.masthead .masthead-heading {
+    font-size: clamp(1.85rem, 7.2vw, 2.65rem);
+    line-height: 1.16;
+    margin-bottom: 1.25rem;
+  }
+
+  header.masthead .hero-lead {
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+
+  .eyebrow {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.11rem;
+  }
+
+  .eyebrow::after {
+    display: none;
+  }
+
+  .project-browser__bar {
+    padding: 0.75rem 1rem;
+    gap: 0.6rem;
+  }
+
+  .project-preview__tabs {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.2rem;
+  }
+
+  .project-preview__tab {
+    flex-shrink: 0;
+  }
+
+  .project-browser__frame {
+    height: 400px;
+  }
+
+  .timeline:before {
+    left: 36px;
+  }
+
+  .timeline > li {
+    min-height: 76px;
+    margin-bottom: 2.5rem;
+  }
+
+  .timeline > li .timeline-image {
+    width: 72px;
+    height: 72px;
+    margin-left: 0;
+  }
+
+  .timeline > li .timeline-image h4,
+  .timeline > li .timeline-image .h4 {
+    font-size: 9px;
+    line-height: 12px;
+    margin-top: 10px;
+  }
+
+  .timeline > li .timeline-panel,
+  .timeline > li.timeline-inverted > .timeline-panel {
+    padding: 0 0.5rem 0 5.5rem;
+    text-align: left;
+  }
+
+  .portfolio-modal .modal-content {
+    padding: 3.5rem 0 2.5rem;
+  }
+
+  .portfolio-modal .modal-content h2 {
+    font-size: clamp(1.6rem, 6vw, 2.25rem);
+    line-height: 1.2;
+  }
+
+  .portfolio-modal .close-modal {
+    top: 1rem;
+    right: 1rem;
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .footer {
+    padding-top: 3rem;
+    padding-bottom: 2rem;
+  }
+
+  .footer .footer-contact li,
+  .footer .footer-contact a {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .btn-xl {
+    padding: 0.9rem 1.35rem;
+    font-size: 0.92rem;
+    width: 100%;
+  }
+
+  .team-member img {
+    width: 11.5rem;
+    height: 11.5rem;
+  }
+
+  section#contact form#contactForm .form-group input,
+  section#contact form#contactForm .form-group textarea {
+    padding: 0.95rem 1rem;
+    font-size: 0.95rem;
+  }
+
+  section#contact form#contactForm .form-group-textarea textarea {
+    min-height: 10rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
