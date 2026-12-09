@@ -135,6 +135,8 @@ header.masthead {
 /* Team */
 .team-member img {
   border-color: rgba(25, 50, 28, 0.16);
+  object-fit: cover;
+  object-position: center top;
 }
 
 /* Contact */
