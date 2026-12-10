@@ -1,39 +1,52 @@
 # NovaTech
 
-Aplicación web de **NovaTech** preparada para ejecutarse y desplegarse en **Cloudflare Workers** + **Cloudflare Workers Builds**, usando **Vite**, **TypeScript**, **Hono** y **Cloudflare Static Assets**.
+Corporate web application built with TypeScript, Vite, and Hono, engineered to run on Cloudflare Workers with Static Assets and edge email delivery.
 
-## Estructura del proyecto
+[![GitHub Stars](https://img.shields.io/github/stars/reptilAndaluz/NovaTech?style=for-the-badge&logo=github&label=Stars)](https://github.com/reptilAndaluz/NovaTech/stargazers) [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE) [![TypeScript](https://img.shields.io/badge/TypeScript-Edge-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-Edge-F38020?style=for-the-badge&logo=cloudflareworkers&logoColor=white)](https://workers.cloudflare.com/) [![Hono](https://img.shields.io/badge/Hono-4.x-E36002?style=for-the-badge&logo=hono&logoColor=white)](https://hono.dev/) [![Vite](https://img.shields.io/badge/Vite-8.x-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 
-- `index.html`: página principal de NovaTech (Servicios, Propuesta de Valor, Recorrido, Equipo y Contacto).
-- `public/`: archivos estáticos servidos directamente desde el edge de Cloudflare (`css/`, `assets/img/`, `assets/favicon.ico`, `robots.txt`).
-- `src/client/main.ts`: scripts del cliente (navegación, ScrollSpy y envío asíncrono del formulario de contacto).
-- `src/worker/index.ts`: Cloudflare Worker construido con [Hono](https://hono.dev/) (`GET /api/health`, `POST /api/contact`).
-- `wrangler.jsonc`: configuración del Worker, assets estáticos y `run_worker_first: ["/api/*"]`.
-- `vite.config.ts`: configuración de Vite con `@cloudflare/vite-plugin`.
+## Features
 
-## Desarrollo local
+- Corporate frontend ([`index.html`](index.html), `public/`, and [`src/client/main.ts`](src/client/main.ts)) with navigation, ScrollSpy, and asynchronous contact form submission.
+- Edge API built with Hono ([`src/worker/index.ts`](src/worker/index.ts)) exposing `GET /api/health` and `POST /api/contact` (`/contacto`) endpoints.
+- Server-side input validation, HTML escaping, and contact email dispatch via Cloudflare Email Sending (`EMAIL` binding in [`wrangler.jsonc`](wrangler.jsonc)).
+- Integrated Vite + Cloudflare Vite plugin workflow serving static assets directly from the edge (`run_worker_first: ["/api/*"]`).
 
-Requisitos: Node.js 20+ y npm.
+## Installation
 
-```bash
-npm install
-npm run dev
-```
+### Method 1: Local Development (Recommended)
 
-Otros comandos útiles:
+1. Clone the repository and install dependencies:
+   ```bash
+   git clone https://github.com/reptilAndaluz/NovaTech.git
+   cd NovaTech
+   npm install
+   ```
+2. Optionally copy `.dev.vars.example` to `.dev.vars` to override local Worker environment variables.
+3. Start the local Vite and Cloudflare Workers development server:
+   ```bash
+   npm run dev
+   ```
 
-- `npm run build`: compila el frontend y el Worker en `dist/`.
-- `npm run preview`: previsualiza el build de producción en local.
-- `npm run typecheck`: valida tipos de TypeScript (cliente y Worker).
-- `npm run cf-typegen`: regenera `worker-configuration.d.ts` tras cambios en `wrangler.jsonc`.
-- `npm run deploy`: compila y despliega manualmente con Wrangler (`npx wrangler login` previo).
+### Method 2: Deploy to Cloudflare Workers
 
-## Despliegue automático con Cloudflare Workers Builds
+1. Authenticate with Wrangler (`npx wrangler login`) or import the repository into **Cloudflare Workers Builds** using `npm run build` as the build command and `npx wrangler deploy` as the deploy command.
+2. Bundle and deploy manually from the CLI:
+   ```bash
+   npm run deploy
+   ```
 
-1. En el dashboard de Cloudflare, ve a **Compute (Workers) → Workers & Pages → Create → Import a repository**.
-2. Conecta este repositorio de GitHub.
-3. Configura el builder con los siguientes valores:
-   - **Build command:** `npm run build`
-   - **Deploy command:** `npx wrangler deploy`
-   - **Root directory:** `/` (raíz del repositorio)
-4. Guarda y despliega. Cada push a `main` compilará el proyecto y desplegará el Worker junto con los assets estáticos automáticamente.
+## Usage
+
+- `npm run build`: Compile the client bundle and Worker into `dist/`.
+- `npm run preview`: Preview the production build locally.
+- `npm run typecheck`: Run TypeScript type checking across client and Worker configs.
+- `npm run cf-typegen`: Regenerate [`worker-configuration.d.ts`](worker-configuration.d.ts) after modifying `wrangler.jsonc`.
+
+## Requirements
+
+- **Node.js**: v20 or later with npm.
+- **Cloudflare Account & Wrangler**: Required for edge deployment and Cloudflare Email Sending bindings.
+
+## License
+
+This project is licensed under the terms of the MIT License. See the [LICENSE](LICENSE) file for details.
